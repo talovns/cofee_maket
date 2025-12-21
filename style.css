@@ -1,0 +1,657 @@
+/* =========================
+   RESET + BASE
+========================= */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body{
+  margin: 0;
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #2c2c2c;
+  background: #fff;
+  line-height: 1.5;
+}
+
+img{ display:block; max-width:100%; height:auto; }
+
+ul{ margin:0; padding:0; list-style:none; }
+
+p,h1,h2,h3,h4{ margin:0; }
+
+a{ color:inherit; text-decoration:none; }
+
+button{
+  font: inherit;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+a:focus-visible,
+button:focus-visible{
+  outline: 3px solid #c7a17a;
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+/* =========================
+   TOKENS
+========================= */
+:root{
+  --container: 1140px;
+  --pad: 24px;
+
+  --ink: #2c2c2c;
+  --muted: #6f6f6f;
+
+  --bg-soft: #f6f4f2;
+  --bg-blue: #415167;
+
+  --accent: #c7a17a;
+
+  --card: #ffffff;
+  --shadow: 0 14px 40px rgba(0, 0, 0, 0.08);
+}
+
+/* =========================
+   GLOBAL SECTION RHYTHM
+========================= */
+.main > section{ padding: 70px 0; }
+
+.main__aboutus,
+.main > section > .content{
+  width: min(var(--container), calc(100% - (var(--pad) * 2)));
+  margin: 0 auto;
+}
+
+/* =========================
+   HEADER (ТОЛЬКО ШАПКА САЙТА)
+========================= */
+body > header.header{
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  min-height: 560px;
+  overflow: visible;
+}
+
+.header__left{
+  background: #ffffff;
+  padding: 64px 64px;
+  display: grid;
+  align-content: start;
+  gap: 54px;
+}
+
+.header__left > img{ width: 92px; }
+
+.main__title h1{
+  font-size: 80px;
+  line-height: 0.92;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--bg-blue);
+  max-width: 560px;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.header__right{
+  position: relative;
+  min-height: 560px;
+}
+
+.header__right > img{
+  width: 100%;
+  height: 560px;
+  object-fit: cover;
+}
+
+.right__right{
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  gap: 16px;
+  justify-items: end;
+}
+
+/* корзина */
+.button__cart{
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  padding: 10px 14px;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+  transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+.button__cart:hover{ transform: translateY(-1px); background:#fff; box-shadow: 0 12px 24px rgba(0,0,0,.14); }
+.button__cart:active{ transform: translateY(0); box-shadow: 0 6px 14px rgba(0,0,0,.10); }
+
+/* меню */
+.nav__list ul{
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+
+.nav__list a{
+  display: block;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  font-size: 12px;
+  transition: background .15s ease, transform .15s ease;
+}
+.nav__list a:hover{ background: var(--bg-soft); transform: translateX(-2px); }
+.nav__list a:active{ background:#efe9e3; transform: translateX(0); }
+
+/* =========================
+   TITLES
+========================= */
+.aboutus__title{
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--bg-blue);
+}
+
+.title__smal{
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+/* =========================
+   ABOUT-US CARDS (4 в ряд)
+========================= */
+.aboutus__list{ margin-top: 34px; }
+
+.aboutus__list ul{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+
+.list__card{
+  background: var(--card);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  padding: 20px;
+  min-height: 210px;
+  display: grid;
+  gap: 14px;
+}
+
+.card__img{
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: var(--bg-soft);
+  display: grid;
+  place-items: center;
+}
+.card__img img{
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+h3.card__text{ font-size: 16px; font-weight: 800; color: var(--ink); }
+
+.text__small{
+  display: inline-block;
+  margin-top: 6px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+/* =========================
+   SECTIONS WITH BLUE/WHITE BG
+========================= */
+section[style*="position: relative"]{
+  position: relative;
+  overflow: hidden;
+}
+
+/* фон как в макете: слева белая зона шире, справа синяя */
+.white{
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 60%;
+  background: #fff;
+  z-index: 0;
+}
+.blue{
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 40%;
+  background: var(--bg-blue);
+  z-index: 0;
+}
+
+section[style*="position: relative"] > .content{
+  position: relative;
+  z-index: 1;
+}
+
+.main section .header{
+  display: grid;
+  gap: 8px;
+  margin-bottom: 34px;
+}
+
+/* =========================
+   SLIDER CONTROLS (стрелки слева и справа от ВСЕХ карточек)
+========================= */
+.slider{
+  position: relative;
+}
+
+/* панель навигации на всю ширину контейнера слайдера */
+.slider__navigation{
+  position: absolute;
+  left: -28px;    /* стрелка чуть снаружи от карточек */
+  right: -28px;   /* стрелка чуть снаружи от карточек */
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 20;
+  pointer-events: none; /* чтобы клики по карточкам работали, если надо */
+}
+
+/* сами кнопки кликабельны */
+.button__prev_unvisible,
+.button__next{
+  pointer-events: auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.14);
+  transition: transform .15s ease, background .15s ease;
+}
+
+/* позиционируем по краям */
+.button__prev_unvisible{
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.button__next{
+  position: absolute;
+  right: 0;
+  top: 0;
+}
+
+.button__prev_unvisible:hover,
+.button__next:hover{ transform: translateY(-1px); background:#fff; }
+.button__prev_unvisible:active,
+.button__next:active{ transform: translateY(0); }
+
+/* стрелки */
+.button__prev_unvisible::after,
+.button__next::after{
+  content:"";
+  display:block;
+  width: 12px;
+  height: 12px;
+  margin: 0 auto;
+  border-right: 2px solid var(--bg-blue);
+  border-bottom: 2px solid var(--bg-blue);
+  transform: rotate(135deg);
+  translate: 2px 0;
+}
+.button__next::after{
+  transform: rotate(-45deg);
+  translate: -2px 0;
+}
+
+/* =========================
+   (A) SLIDER 1: "Выберите вкус по настроению"
+   2 строки × 2 столбца + 3-й столбец на 1/3
+========================= */
+.main > section[style*="position: relative"]:not(:last-of-type) .slider{
+  display: flex;
+  gap: 30px;
+  overflow: hidden;
+  padding-bottom: 6px;
+}
+
+/* каждая .slide = колонка (2 карточки вертикально) */
+.main > section[style*="position: relative"]:not(:last-of-type) .slider > .slide{
+  flex: 0 0 460px;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: 30px;
+}
+
+/* карточка товара */
+.main > section[style*="position: relative"]:not(:last-of-type) .slide article .card{
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .card > .left{
+  padding: 18px;
+  background: #f2f1ef;
+}
+.main > section[style*="position: relative"]:not(:last-of-type) .card > .left img{
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .card > .right{
+  padding: 18px 22px 22px;
+  display: grid;
+  gap: 14px;
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .content__top{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .content__top p{
+  font-weight: 800;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .content__top h3{
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--bg-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: right;
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .content__bottom p{
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* кнопки товара */
+.main > section[style*="position: relative"]:not(:last-of-type) .card__actions{
+  display: flex;
+  gap: 14px;
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .card__actions button{
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .card__actions button:first-child{
+  background: var(--accent);
+  color: #1f1f1f;
+  box-shadow: 0 12px 22px rgba(199,161,122,0.35);
+}
+.main > section[style*="position: relative"]:not(:last-of-type) .card__actions button:first-child:hover{
+  transform: translateY(-1px);
+}
+.main > section[style*="position: relative"]:not(:last-of-type) .card__actions button:first-child:active{
+  transform: translateY(0);
+}
+
+.main > section[style*="position: relative"]:not(:last-of-type) .card__actions button:last-child{
+  background: #ffffff;
+  color: var(--bg-blue);
+  box-shadow: 0 12px 22px rgba(0,0,0,0.10);
+}
+.main > section[style*="position: relative"]:not(:last-of-type) .card__actions button:last-child:hover{
+  transform: translateY(-1px);
+  background: var(--bg-soft);
+}
+.main > section[style*="position: relative"]:not(:last-of-type) .card__actions button:last-child:active{
+  transform: translateY(0);
+}
+
+/* =========================
+   GIFTSET SECTION (пагинация 1/2/3)
+========================= */
+.slider__paganation{
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 18px;
+  margin-bottom: 18px;
+}
+
+.slider__button_active,
+.slider__button{
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  font-weight: 800;
+  background: #ffffff;
+  box-shadow: 0 12px 22px rgba(0,0,0,0.10);
+  transition: transform .15s ease, background .15s ease;
+}
+
+.slider__button_active{ background: var(--accent); }
+.slider__button:hover,
+.slider__button_active:hover{ transform: translateY(-1px); }
+.slider__button:active,
+.slider__button_active:active{ transform: translateY(0); }
+
+.slider__content .card{
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 430px 1fr;
+}
+
+.card__left{
+  background: #f2f1ef;
+  min-height: 380px;
+  position: relative;
+}
+
+.card__left img{
+  left: 40px !important;
+  top: 30px !important;
+}
+
+.card__right{
+  padding: 26px;
+  display: grid;
+  gap: 16px;
+}
+
+.card__header{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.price{
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.heading{
+  font-size: 18px;
+  font-weight: 900;
+  color: var(--bg-blue);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.card__description{
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.card__features{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 6px;
+}
+
+.card__feature{
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  align-items: start;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--bg-soft);
+}
+
+.card__feature img{
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  margin-top: 2px;
+}
+
+.feature__info p{
+  font-size: 12px;
+  color: var(--muted);
+}
+.feature__info h4{
+  margin-top: 4px;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.card__button{
+  padding: 12px 20px;
+  border-radius: 999px;
+  font-weight: 800;
+  transition: transform .15s ease, background .15s ease, box-shadow .15s ease;
+}
+
+.card__button:first-child{
+  background: var(--accent);
+  color: #1f1f1f;
+  box-shadow: 0 12px 22px rgba(199,161,122,0.35);
+}
+.card__button:first-child:hover{ transform: translateY(-1px); }
+.card__button:first-child:active{ transform: translateY(0); }
+
+.card__button:last-child{
+  background: #ffffff;
+  color: var(--bg-blue);
+  box-shadow: 0 12px 22px rgba(0,0,0,0.10);
+}
+.card__button:last-child:hover{ transform: translateY(-1px); background: var(--bg-soft); }
+.card__button:last-child:active{ transform: translateY(0); }
+
+/* =========================
+   (B) SLIDER 2: "Наборы «Фин + кофе»"
+   1 строка: 3 карточки + 4-я на 1/3
+========================= */
+.main > section[style*="position: relative"]:last-of-type .slider{
+  display: flex;
+  gap: 30px;
+  overflow: hidden;
+  padding-bottom: 6px;
+}
+
+/* каждая .slide = одна карточка */
+.main > section[style*="position: relative"]:last-of-type .slider > .slide{
+  flex: 0 0 315px;
+}
+
+/* карточка combo */
+.card-item .card{
+  background: var(--card);
+  border-radius: 22px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.card-item .top{
+  padding: 18px;
+  background: #f2f1ef;
+}
+.card-item .top img{
+  height: 220px;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 16px;
+}
+
+.card-item .bottom{
+  padding: 18px 20px 22px;
+  display: grid;
+  gap: 12px;
+}
+
+.price-info{
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.price_main{
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.price-without-discount{
+  color: #9a9a9a;
+  font-size: 12px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+  padding: 24px var(--pad);
+  background: #1f2a33;
+  color: rgba(255,255,255,0.86);
+  text-align: center;
+  font-size: 13px;
+}
+
+.slider__navigation{
+  left: 0 !important;
+  right: 0 !important;
+}
+
+.button__prev_unvisible{
+  left: 16px !important;   
+
+.button__next{
+  right: 16px !important;  
+}
+
+.slider__navigation{
+  top: 50% !important;
+  transform: translateY(-50%) translateY(-30px) !important;
+}
+
+
