@@ -644,6 +644,7 @@ footer{
 
 .button__prev_unvisible{
   left: 16px !important;   
+}
 
 .button__next{
   right: 16px !important;  
@@ -653,5 +654,3 @@ footer{
   top: 50% !important;
   transform: translateY(-50%) translateY(-30px) !important;
 }
-
-
