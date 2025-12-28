@@ -12,23 +12,7 @@
 </head>
 
 <body>
-    <header class="header">
-        <div class="header__right">
-            <img src="cofee/photo/banner.png" alt="Баннер кофейного бренда Revo Coffee">
-            <div class="right__right">
-                <button class="button__cart">Корзина</button>
-                <nav class="nav__list">
-                    <ul>
-                        <li><a href="#" title="Главная">Главная</a></li>
-                        <li><a href="#" title="Кофе">Кофе</a></li>
-                        <li><a href="#" title="Фин">Фин</a></li>
-                        <li><a href="#" title="Наборы">Наборы</a></li>
-                        <li><a href="#" title="Подарочные наборы">Подарочные наборы</a></li>
-                        <li><a href="#" title="Контакты">Контакты</a></li>
-                    </ul>
-                </nav>
-            </div>
-        </div>
+    <header class="header" id="home">
         <div class="header__left">
             <img src="cofee/LOGO.png" alt="Логотип Revo Coffee">
             <div class="main__title">
@@ -36,12 +20,31 @@
             </div>
         </div>
 
+
+        <div class="header__right">
+            <img src="cofee/photo/banner.png" alt="Баннер кофейного бренда Revo Coffee">
+            <div class="right__right">
+                <button class="button__cart">Корзина</button>
+                <nav class="nav__list">
+                    <ul>
+                        <li><a href="#home" title="Главная">Главная</a></li>
+                        <li><a href="#coffee" title="Кофе">Кофе</a></li>
+                        <li><a href="#fin" title="Фин">Фин</a></li>
+                        <li><a href="#sets" title="Наборы">Наборы</a></li>
+                        <li><a href="#giftsets" title="Подарочные наборы">Подарочные наборы</a></li>
+                        <li><a href="#contacts" title="Контакты">Контакты</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+        
     </header>
 
 
     <main class="main">
 
-        <section class="main__aboutus">
+        <section class="main__aboutus" id="coffee">
+
             <h2 class="aboutus__title">
                 Кофе — основа хорошего дня
             </h2>
@@ -110,7 +113,8 @@
             </div>
         </section>
 
-        <section style="position: relative;">
+        <section style="position: relative;" id="fin">
+
             <div class="blue"></div>
             <div class="white"></div>
             <div class="content">
@@ -297,7 +301,7 @@
         </section>
 
 
-        <section>
+        <section id="giftsets">
             <div class="left"></div>
             <div class="right"></div>
 
@@ -369,7 +373,7 @@
             </div>
         </section>
 
-        <section style="position: relative;">
+        <section style="position: relative;" id="sets">
             <div class="white"></div>
             <div class="blue"></div>
             <div class="content">
@@ -529,7 +533,7 @@
 
     </main>
 
-    <footer>
+    <footer id="contacts">
         <p>
             © Revo Coffee — 2018
         </p>
