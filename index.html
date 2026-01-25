@@ -8,10 +8,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/style.css">
 </head>
 
 <body>
+    <button class="scrollToUp">
+        <img src="cofee/icons/scrollup.svg" alt="скролл наверх">
+    </button>
+    <div class="right__right--v2">
+        <button class="button__cart">
+            <img src="cofee/icons/shopping_cart.svg" alt="тут должна была быть корзина">
+        </button>
+        <button id="menuToggle" class="button__cart">
+            <img src="cofee/icons/menu.svg" alt="тут должно было быть меню"></img>
+        </button>
+        <nav class="nav__list">
+            <ul>
+                <li><a href="#home" class="menu__link" title="Главная">Главная</a></li>
+                <li><a href="#coffee" class="menu__link" title="Кофе">Кофе</a></li>
+                <li><a href="#fin" class="menu__link" title="Фин">Фин</a></li>
+                <li><a href="#sets" class="menu__link" title="Наборы">Наборы</a></li>
+                <li><a href="#giftsets" class="menu__link" title="Подарочные наборы">Подарочные наборы</a></li>
+                <li><a href="#contacts" class="menu__link" title="Контакты">Контакты</a></li>
+            </ul>
+        </nav>
+    </div>
     <header class="header" id="home">
         <div class="header__left">
             <img src="cofee/LOGO.png" alt="Логотип Revo Coffee">
@@ -24,7 +45,9 @@
         <div class="header__right">
             <img src="cofee/photo/banner.png" alt="Баннер кофейного бренда Revo Coffee">
             <div class="right__right">
-                <button class="button__cart">Корзина</button>
+                <button class="button__cart">
+                    <img src="cofee/icons/shopping_cart.svg" alt="тут должна была быть корзина">
+                </button>
                 <nav class="nav__list">
                     <ul>
                         <li><a href="#home" title="Главная">Главная</a></li>
@@ -37,7 +60,6 @@
                 </nav>
             </div>
         </div>
-        
     </header>
 
 
@@ -375,7 +397,9 @@
 
         <section style="position: relative;" id="sets">
             <div class="white"></div>
-            <div class="blue"></div>
+            <div class="blue">
+
+            </div>
             <div class="content">
                 <div class="header">
                     <h2 class="aboutus__title">
@@ -531,6 +555,7 @@
             </div>
         </section>
 
+
     </main>
 
     <footer id="contacts">
@@ -538,6 +563,7 @@
             © Revo Coffee — 2018
         </p>
     </footer>
+    <script src="main.js"></script>
 </body>
 
 </html>
