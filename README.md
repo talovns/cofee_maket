@@ -3,4 +3,7 @@ https://talovns.github.io/cofee_maket/
 
 либо index.html
 
+либо воспользуйтесь qr-кодом 
+![qr-код](динамический-генератор-qr-кода-онлайн.png)
+
 index_m.html - тестовый файл!!
